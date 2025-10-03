@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electron Temp</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <div id="overlay"></div>
+  
+  <div class="title-bar">
+    <div class="title"><strong>Pnczl</strong></div>
+    <div id="title">Főoldal</div>
+    <div class="window-controls">
+      <button id="min-btn" class="titleBtn"></button>
+      <button id="max-btn" class="titleBtn"></button>
+      <button id="close-btn" class="titleBtn"></button>
+    </div>
+  </div>
+  <div class="app">
+    <div class="sidebar">
+      <div>
+        <button id="toMain" class="nav-btn selected-nav-btn">Főoldal</button>
+        <button id="to1" class="nav-btn">Eladás</button>
+        <button id="to2" class="nav-btn">Vásárlás</button>
+        <button id="to3" class="nav-btn">Termékek</button>
+      </div>
+      <div>
+        <div id="themeContainer">
+          <input type="checkbox" id="theme">
+          <label for="theme">
+            <svg id="sun" class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" d="M13 3a1 1 0 1 0-2 0v2a1 1 0 1 0 2 0V3ZM6.343 4.929A1 1 0 0 0 4.93 6.343l1.414 1.414a1 1 0 0 0 1.414-1.414L6.343 4.929Zm12.728 1.414a1 1 0 0 0-1.414-1.414l-1.414 1.414a1 1 0 0 0 1.414 1.414l1.414-1.414ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm-9 4a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2H3Zm16 0a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2h-2ZM7.757 17.657a1 1 0 1 0-1.414-1.414l-1.414 1.414a1 1 0 1 0 1.414 1.414l1.414-1.414Zm9.9-1.414a1 1 0 0 0-1.414 1.414l1.414 1.414a1 1 0 0 0 1.414-1.414l-1.414-1.414ZM13 19a1 1 0 1 0-2 0v2a1 1 0 1 0 2 0v-2Z" clip-rule="evenodd"/>
+            </svg>
+            <svg id="moon" class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" d="M11.675 2.015a.998.998 0 0 0-.403.011C6.09 2.4 2 6.722 2 12c0 5.523 4.477 10 10 10 4.356 0 8.058-2.784 9.43-6.667a1 1 0 0 0-1.02-1.33c-.08.006-.105.005-.127.005h-.001l-.028-.002A5.227 5.227 0 0 0 20 14a8 8 0 0 1-8-8c0-.952.121-1.752.404-2.558a.996.996 0 0 0 .096-.428V3a1 1 0 0 0-.825-.985Z" clip-rule="evenodd"/>
+            </svg>
+          </label>
+        </div>
+        <button id="toSettings" class="nav-btn">Beállítások</button>
+      </div>
+    </div>
+    <div class="main " id="main-page">
+      <section class="mainSection">
+        <div class="sectionTitle">
+          <strong>Bevételek</strong>
+        </div>
+        <ul class="statList" id="statSells">
+          <li><span>Összes eladás</span> <span><strong id="allSellsCount">0 db</strong><strong id="allSellsWorth">0 HUF</strong></span></li>
+          <li><span>Napi eladás</span> <span><strong id="daySellsCount">0 db</strong><strong id="daySellsWorth">0 HUF</strong></span></li>
+          <li><span>Heti eladás</span> <span><strong id="weekSellsCount">0 db</strong><strong id="weekSellsWorth">0 HUF</strong></span></li>
+          <li><span>Havi eladás</span> <span><strong id="monthSellsCount">0 db</strong><strong id="monthSellsWorth">0 HUF</strong></span></li>
+        </ul>
+        <button id="toSellProduct">Eladás</button>
+      </section>
+      <section class="mainSection">
+        <div class="sectionTitle">
+          <strong>Kiadások</strong>
+        </div>
+        <ul class="statList" id="statBuys">
+          <li><span>Összes vásárlás</span> <span><strong id="allBuysCount">0 db</strong><strong id="allBuysWorth">0 HUF</strong></span></li>
+          <li><span>Napi vásárlás</span> <span><strong id="dayBuysCount">0 db</strong><strong id="dayBuysWorth">0 HUF</strong></span></li>
+          <li><span>Heti vásárlás</span> <span><strong id="weekBuysCount">0 db</strong><strong id="weekBuysWorth">0 HUF</strong></span></li>
+          <li><span>Havi vásárlás</span> <span><strong id="monthBuysCount">0 db</strong><strong id="monthBuysWorth">0 HUF</strong></span></li>
+        </ul>
+        <button id="toBuyProduct">Vásárlás</button>
+      </section>
+      <section>
+        <div class="sectionTitle">
+          <strong>Áttekintés</strong>
+        </div>
+        <ul class="statList" id="statProfits">
+          <li><span>Összes profit</span> <strong id="allProfit">0 HUF</strong></li>
+          <li><span>Havi profit</span> <strong id="monthProfit">0 HUF</strong></li>
+          <li><span>Heti profit</span> <strong id="weekProfit">0 HUF</strong></li>
+          <li><span>Napi profit</span> <strong id="dayProfit">0 HUF</strong></li>
+        </ul>
+      </section>
+    </div>
+    <div class="main" id="page-1">
+      <section>
+        <div class="sectionTitle">
+          <strong>Termék Eladása</strong>
+        </div>
+        <div class="select" id="sellProductNameSelect">
+        </div>
+        <input type="text" placeholder="Darabszám">
+        <div class="select" id="sellProductPriceSelect">
+          <div class="option shownOption" tag="customPrice">Darabár</div>
+        </div>
+        <div class="sellInputContainer">
+          <input type="text" placeholder="Darabár" id="sellProductPrice">
+          <input type="text" placeholder="HUF" class="currency" id="sellProductCurr">
+        </div>
+        <div class="sellInputContainer">
+          <input type="text" placeholder="Teljes eladási ár" id="sellProductFullPrice">
+          <input type="text" placeholder="HUF" class="currency" id="sellProductFullCurr">
+        </div>
+        <input type="text" placeholder="Megjegyzés" id="sellProductComment">
+        <button id="sellProductBtn">Eladás rögzítése</button>
+      </section>
+    </div>
+    <div class="main shownPage" id="page-2">
+      <section>
+        <div class="sectionTitle">
+          <strong>Meglévő Termék Vásárlása</strong>
+        </div>
+        <div class="select" id="buyExistProductNameSelect">
+        </div>
+        <div class="buyInputContainer">
+          <input type="text" placeholder="Darabár" id="buyExistProductPrice">
+          <input type="text" placeholder="HUF" class="currency" id="buyExistProductCurr">
+        </div>
+        <div class="buyInputContainer">
+          <input type="text" placeholder="Teljes vásárlási ár" id="buyExistProductFullPrice">
+          <input type="text" placeholder="HUF" class="currency" id="buyExistProductFullCurr">
+        </div>
+        <input type="text" placeholder="Darabszám" id="buyExistProductCount">
+        <button id="buyExistProductBtn">Vásárlás rögzítése</button>
+      </section>
+      <section>
+        <div class="sectionTitle">
+          <strong>Új Termék Vásárlása</strong>
+        </div>
+        <input type="text" placeholder="Termék neve" id="buyNewProductName">
+        <div class="buyInputContainer">
+          <input type="text" placeholder="Darabár" id="buyNewProductPrice">
+          <input type="text" placeholder="HUF" class="currency" id="buyNewProductCurr">
+        </div>
+        <div class="buyInputContainer">
+          <input type="text" placeholder="Teljes vásárlási ár" id="buyNewProductFullPrice">
+          <input type="text" placeholder="HUF" class="currency" id="buyNewProductFullCurr">
+        </div>
+        <input type="text" placeholder="Darabszám" id="buyNewProductCount">
+        <div>
+          <div class="buyInputContainer">
+            <input type="text" placeholder="Eladási ár / db" id="buyNewProductTagPrice">
+            <input type="text" placeholder="HUF" class="currency" id="buyNewProductTagCurr">
+            <button id="buyNewProductAddTag">+</button>
+          </div>
+          <div  class="buyContainer" id="buyNewProductSellPrices">
+          </div>
+        </div>
+        <button id="buyNewProductBtn">Vásárlás rögzítése</button>
+      </section>
+    </div>
+    <div class="main " id="page-3">
+      <section>
+        <div class="sectionTitle">
+          <strong>Termékkezelő</strong>
+          <input type="text" placeholder="Kersés" id="productSearch">
+        </div>
+        <ul class="productList" id="productList">
+          <li>
+            <strong>Termék neve</strong>
+            <strong>Darabszám</strong>
+            <strong>Vételár</strong>
+            <strong>Átlag eladási ár</strong>
+            <strong>Műveletek</strong>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <div class="main" id="settings-page">
+      <section>
+        <strong>Nyelv</strong>
+        <div class="select" id="langSelect">
+          <div class="option shownOption" id="langHU">Magyar</div>
+          <div class="option" id="langEN">English</div>
+          <div class="option" id="langDE">Deutsch</div>
+        </div>
+        <strong>Gyors elérés</strong>
+        <div class="select" id="fastSelect">
+          <div class="option shownOption" id="fastLast">Legutóbbi programok</div>
+          <div class="option" id="fastCustom">Egyedi</div>
+        </div>
+        <ul class="settingsList">
+          <li>
+            <strong>Előfizetések megjelenítése</strong>
+            <input type="checkbox" id="showSubs" checked>
+            <label class="forCheckBox" for="showSubs"></label>
+          </li>
+          <li>
+            <strong>Feldoldott programok megjelenítése</strong>
+            <input type="checkbox" id="showUnlocked" checked>
+            <label class="forCheckBox" for="showUnlocked"></label>
+          </li>
+          <li>
+            <strong>Feloldatlan programok megjelenítése</strong>
+            <input type="checkbox" id="showLocked" checked>
+            <label class="forCheckBox" for="showLocked"></label>
+          </li>
+          <li>
+            <strong>Gyors elérés megjelenítése</strong>
+            <input type="checkbox" id="showFast" checked>
+            <label class="forCheckBox" for="showFast"></label>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <script src="scripts/variables.js"></script>
+  <script src="scripts/baseFunctions.js"></script>
+  <script src="scripts/buyProduct.js"></script>
+  <script src="scripts/sellProduct.js"></script>
+  <script src="scripts/statistics.js"></script>
+  <script src="scripts/onStart.js"></script>
+</body>
+</html>

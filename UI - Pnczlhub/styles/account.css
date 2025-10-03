@@ -1,0 +1,24 @@
+.subscriptionContainer {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 10px !important;
+  height: 100%;
+  padding-bottom: 20px;
+}
+
+.subscription {
+  display: flex !important;
+  height: 100% !important;
+  justify-content: space-between;
+  background-color: var(--card-bg);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.subscription ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+}

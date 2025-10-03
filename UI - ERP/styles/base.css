@@ -1,0 +1,181 @@
+:root {
+  --primary-bg: #F6F5F5;
+  --secondary-bg: #1F3C88;
+  --card-bg: #1a49c0;
+  --siderbar-bg: var(--secondary-bg);
+  --hover-focus: #EE6F57;
+  --accent: rgb(201, 78, 30);
+  --text-color: #F6F5F5;
+
+  --correct: green !important;
+  --warning: rgb(255, 149, 0) !important;
+  --error: red !important;
+}
+
+:root.dark {
+  --primary-bg: #1E1E1E;
+  --secondary-bg: #2A2D45;
+  --card-bg: #34385a;
+  --sidebar-bg: var(--secondary-bg);
+  --hover-focus: #FF7A50;
+  --accent: #E1573F;
+  --text-color: #E5E5E5;
+
+  --correct: green !important;
+  --warning: rgb(255, 149, 0) !important;
+  --error: red !important;
+}
+
+::placeholder {
+  color: var(--text-color);
+  font-size: 16px;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+input[type="text"] {
+  cursor: text !important;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  display: none;
+}
+
+label.forCheckBox,
+label.forRadio {
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+  cursor: pointer;
+  background-color: transparent;
+  border: 2px solid var(--hover-focus);
+  transition: all 0.2s;
+}
+
+input[type="checkbox"]:checked + label.forCheckBox,
+input[type="radio"]:checked + label.forRadio {
+  background-color: var(--hover-focus);
+  border-color: var(--hover-focus);
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-drag: none;
+  margin: 0;
+  padding: 0;
+  transition: .5s all;
+}
+
+body, html {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--text-color);
+  overflow: hidden;
+}
+
+svg {
+  cursor: pointer;
+  transition: .5s all;
+}
+
+svg:hover {
+  color: var(--hover-focus);
+}
+
+a {
+  text-decoration: none;
+  color: var(--hover-focus);
+}
+
+label[for="theme"]:hover #sun,
+label[for="theme"]:hover #moon {
+  color: var(--hover-focus);
+}
+
+button {
+  width: 100%;
+  margin-top: 5px;
+  font-size: 15px;
+}
+
+select, option, .main input {
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  border: none;
+  padding: 10px;
+  appearance: none;
+  color: var(--text-color);
+  outline: none;
+  text-align: center;
+  width: 100%;
+}
+
+.select {
+  margin: 5px 0;
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  padding: 2px;
+  color: var(--text-color);
+  outline: none;
+  text-align: center;
+  display: block;
+}
+
+.option {
+  border-radius: 10px;
+  padding: 5px;
+  display: none !important;
+  cursor: pointer;
+}
+
+.option:hover {
+  background-color: var(--secondary-bg);
+}
+
+.shownOption {
+  display: block !important;
+  background-color: var(--card-bg) !important;
+  order: -1;
+  border-bottom: 0px solid var(--hover-focus);
+  transition: all 0s !important;
+  border-radius: 10px 10px 0 0;
+}
+
+.select:hover .option {
+  display: flex !important;
+}
+
+.select:hover .shownOption {
+  border-bottom: 2px solid var(--hover-focus);
+}
+
+textarea {
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  border: none;
+  padding: 10px;
+  appearance: none;
+  color: var(--text-color);
+  outline: none;
+  resize: none;
+}
+
+.correct {
+  background-color: var(--correct) !important;
+}
+
+.warning {
+  background-color: var(--warning);
+}
+
+.error {
+  background-color: var(--error);
+}
+
+.fixedHeight {
+  overflow: hidden !important;
+}

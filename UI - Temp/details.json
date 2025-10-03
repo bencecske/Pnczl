@@ -1,0 +1,205 @@
+{
+    "structure": {
+        "components": [
+            "alert",
+            "msgbox"
+        ],
+        "lang": [
+            "hu",
+            "en",
+            "de"
+        ],
+        "scripts": [
+            "baseFunctions",
+            "onStart",
+            "variables"
+        ],
+        "styles": [
+            "account",
+            "alert-msg",
+            "base",
+            "contact",
+            "main",
+            "program",
+            "settings",
+            "sidebar",
+            "title"
+        ],
+        "pages": [
+            "index"
+        ]
+    },
+    "program": [{
+        "pages": [{
+            "main": {
+                "section1": {
+                    "--i": "section1",
+                    "strong": "Hírek és frissítések --p section1",
+                    "ul": "--c news --i ul1 --p section1",
+                    "li1": "--i new1 --p ul1",
+                    "span1": "Karbantartás: 2025.09.01 - 2025.09.02 --p new1",
+                    "a1": "Bővebben --href '' --p new1",
+                    "li2": "--i new2 --p ul1",
+                    "span2": "Ügyfélszolgálat mostantól 0-24 elérhető --p new2",
+                    "a2": "Bővebben --href '' --p new2",
+                    "li3": "--i new3 --p ul1",
+                    "span3": "PnczlHUB elérhető --p new3",
+                    "a3": "Bővebben --href '' --p new3",
+                    "li4": "--i new4 --p ul1",
+                    "span4": "MRP verzió 1.1 --p new4",
+                    "a4": "Bővebben --href '' --p new4"
+                },
+                "section2": {
+                    "--i": "section2",
+                    "strong": "Gyors elérés --p section2",
+                    "ul": "--c fast --i ul2 --p section2",
+                    "li1": "--i li1s2 --p ul2",
+                    "span1": "MRP v1.1 --p li1s2",
+                    "div1": "--i div1s2 --p li1s2",
+                    "svg1": "--c w-6 h-6 text-gray-800 dark:text-white --i svg1s2 --p div1s2",
+                    "path1": "--stroke currentColor --stroke-linecap round --stroke-linejoin round --stroke-width 2 --d M18 14v4.833A1.166 1.166 0 0 1 16.833 20H5.167A1.167 1.167 0 0 1 4 18.833V7.167A1.166 1.166 0 0 1 5.167 6h4.618m4.447-2H20v5.768m-7.889 2.121 7.778-7.778 --p svg1s2",
+                    "svg2": "--c w-6 h-6 text-gray-800 dark:text-white --i svg2s2 --p div1s2",
+                    "path2": "--stroke currentColor --stroke-linecap round --stroke-linejoin round --stroke-width 2 --d M12 13V4M7 14H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-2m-1-5-4 5-4-5m9 8h.01 --p svg2s2",
+                    "svg3": "--c w-6 h-6 text-gray-800 dark:text-white --i svg3s2 --p div1s2",
+                    "path3": "--stroke currentColor --stroke-linecap round --stroke-linejoin round --stroke-width 2 --d M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z --p svg3s2"
+                }
+            },
+            "page-1": {
+                "section1": {
+                    "--i": "section1",
+                    "strong": "Fiók szerkesztése --p section1"
+                },
+                "section2": {
+                    "--i": "section2",
+                    "--c": "fixedHeight",
+                    "strong": "Előfizetés --p section2",
+                    "div1": "--c subscriptionContainer --i div1s2 --p section2",
+                    "subscription1": "--c subscription --i sub1 --p div1s2",
+                    "strong1": "Ingyenes csomag --p sub1",
+                    "ul1": "--i ul1sub1 --p sub1",
+                    "li1": "Ingyenes programok elérése --p ul1sub1",
+                    "button1": "--c correct --i btn1sub1 --p sub1 --text Aktív",
+                    "subscription2": "--c subscription --i sub2 --p div1s2",
+                    "strong2": "Alap csomag --p sub2",
+                    "ul2": "--i ul2sub2 --p sub2",
+                    "li1_sub2": "Összes program elérése --p ul2sub2",
+                    "li2_sub2": "Alap funkciók feloldása --p ul2sub2",
+                    "li3_sub2": "Összes program elérése --p ul2sub2",
+                    "button2": "--i btn2sub2 --p sub2 --text Előfizetés",
+                    "subscription3": "--c subscription --i sub3 --p div1s2",
+                    "strong3": "Prémium csomag --p sub3",
+                    "ul3": "--i ul3sub3 --p sub3",
+                    "li1_sub3": "Összes program elérése --p ul3sub3",
+                    "li2_sub3": "Alap funkciók feloldása --p ul3sub3",
+                    "li3_sub3": "Prémium funkciók feloldása --p ul3sub3",
+                    "li4_sub3": "Egyedi beállítások --p ul3sub3",
+                    "button3": "--i btn3sub3 --p sub3 --text Előfizetés",
+                    "subscription4": "--c subscription --i sub4 --p div1s2",
+                    "strong4": "Céges csomag --p sub4",
+                    "ul4": "--i ul4sub4 --p sub4",
+                    "li1_sub4": "Összes program elérése --p ul4sub4",
+                    "li2_sub4": "Összes funkció feloldása --p ul4sub4",
+                    "li3_sub4": "Egyedi beállítások --p ul4sub4",
+                    "li4_sub4": "Üzenetküldő rendszer --p ul4sub4",
+                    "li5_sub4": "Céges környezet --p ul4sub4",
+                    "button4": "--i btn4sub4 --p sub4 --text Kapcsolatfelvétel"
+                }
+            },
+            "page-2": {
+                  "section3": {
+                    "--i": "section3",
+                    "div1": "--c sectionTitle --i div1s3 --p section3",
+                    "strong1": "Programlista --p div1s3",
+                    "input1": "--type text --placeholder Keresés --i input1s3 --p div1s3",
+                    "svg1": "--c w-6 h-6 text-gray-800 dark:text-white --aria-hidden true --xmlns http://www.w3.org/2000/svg --width 24 --height 24 --fill currentColor --viewBox 0 0 24 24 --i svg1s3 --p div1s3",
+                    "path1": "--d M5.05 3C3.291 3 2.352 5.024 3.51 6.317l5.422 6.059v4.874c0 .472.227.917.613 1.2l3.069 2.25c1.01.742 2.454.036 2.454-1.2v-7.124l5.422-6.059C21.647 5.024 20.708 3 18.95 3H5.05Z --p svg1s3",
+                    "table1": "--c programList --i table1s3 --p section3",
+                    "thead1": "--i thead1s3 --p table1s3",
+                    "th1": "Név --p thead1s3",
+                    "th2": "Típus --p thead1s3",
+                    "th3": "Méret --p thead1s3",
+                    "th4": "Művelet --p thead1s3",
+                    "tbody1": "--i tbody1s3 --p table1s3",
+                    "tr1": "--i tr1s3 --p tbody1s3",
+                    "td1_tr1": "PnczlHUB --p tr1s3",
+                    "td2_tr1": "Lobby --p tr1s3",
+                    "td3_tr1": "53 MB --p tr1s3",
+                    "td4_tr1": "--i td4tr1s3 --p tr1s3",
+                    "button1": "--i btn1tr1s3 --p td4tr1s3 --text Letöltés",
+                    "tr2": "--i tr2s3 --p tbody1s3",
+                    "td1_tr2": "MRP --p tr2s3",
+                    "td2_tr2": "Lobby --p tr2s3",
+                    "td3_tr2": "87 MB --p tr2s3",
+                    "td4_tr2": "--i td4tr2s3 --p tr2s3",
+                    "button2": "--i btn2tr2s3 --p td4tr2s3 --text Feloldás"
+                }
+            },
+            "page-3": {
+                "section1": {
+                    "--i": "section1",
+                    "--c": "fixedHeight hidden",
+                    "strong1": "Kapcsolatfelvétel --p section1",
+                    "div1": "--c contact --i div1s1 --p section1",
+                    "select1": "--c select --i helpType --p div1s1",
+                    "option1": "--c option shownOption --i helpOther --p helpType --text Egyéb segítségkérés",
+                    "option2": "--c option --i helpProgram --p helpType --text Programmal kapcsolatos",
+                    "option3": "--c option --i helpAccount --p helpType --text Fiókkal kapcsolatos",
+                    "option4": "--c option --i helpSubscription --p helpType --text Előfizetéssel kapcsolatos",
+                    "input1": "--type text --placeholder Tárgy --i input1s1 --p div1s1",
+                    "textarea1": "--i textarea1s1 --p div1s1",
+                    "button1": "--i btn1s1 --p div1s1 --text Küldés"
+                },
+                "section2": {
+                    "--i": "section2",
+                    "--c": "fixedHeight",
+                    "strong1": "Kapcsolatfelvétel --p section2",
+                    "div1": "--c contact --i div1s2 --p section2",
+                    "ul1": "--c messages --i ul1s2 --p div1s2",
+                    "li1": "--c message msg-start --i li1s2 --p ul1s2 --text Tárgy - #0123 - megnyitva",
+                    "li2": "--c message msg-client --i li2s2 --p ul1s2 --text Üzenet...",
+                    "li3": "--c message msg-server --i li3s2 --p ul1s2",
+                    "span1": "Szia, Boby vagyok, a PnczlHUB AI asszisztense, én leszek most a segítségedre. --p li3s2",
+                    "strong2": "Mivel kapcsolatos a problémád, kérlek --p li3s2",
+                    "button1_li3": "--i btn1li3s2 --p li3s2 --text Jelszóval",
+                    "button2_li3": "--i btn2li3s2 --p li3s2 --text Felhasználónévvel",
+                    "button3_li3": "--i btn3li3s2 --p li3s2 --text E-Mail címmel",
+                    "li4": "--c message msg-end --i li4s2 --p ul1s2 --text Tárgy - #0123 - lezárva",
+                    "div2": "--c messageContainer --i div2s2 --p div1s2",
+                    "input2": "--type text --placeholder Üzenet --i input2s2 --p div2s2",
+                    "button4": "--i btn4s2 --p div2s2 --text Küldés"
+                }
+            },
+            "settings": {  
+                "section1": {
+                    "--i": "section1",
+                    "strong1": "Nyelv --p section1",
+                    "div1": "--c select --i langSelect --p section1",
+                    "option1_div1": "--c option shownOption --i langHU --p langSelect --text Magyar",
+                    "option2_div1": "--c option --i langEN --p langSelect --text English",
+                    "option3_div1": "--c option --i langDE --p langSelect --text Deutsch",
+                    "strong2": "Gyors elérés --p section1",
+                    "div2": "--c select --i fastSelect --p section1",
+                    "option1_div2": "--c option shownOption --i fastLast --p fastSelect --text Legutóbbi programok",
+                    "option2_div2": "--c option --i fastCustom --p fastSelect --text Egyedi",
+                    "ul1": "--c settingsList --i ul1s1 --p section1",
+                    "li1": "--i li1ul1s1 --p ul1s1",
+                    "strong_li1": "Előfizetések megjelenítése --p li1ul1s1",
+                    "input1_li1": "--type checkbox --id showSubs --checked true --i input1li1s1 --p li1ul1s1",
+                    "label1_li1": "--c forCheckBox --for showSubs --i label1li1s1 --p li1ul1s1",
+                    "li2": "--i li2ul1s1 --p ul1s1",
+                    "strong_li2": "Feldoldott programok megjelenítése --p li2ul1s1",
+                    "input2_li2": "--type checkbox --id showUnlocked --checked true --i input2li2s1 --p li2ul1s1",
+                    "label2_li2": "--c forCheckBox --for showUnlocked --i label2li2s1 --p li2ul1s1",
+                    "li3": "--i li3ul1s1 --p ul1s1",
+                    "strong_li3": "Feloldatlan programok megjelenítése --p li3ul1s1",
+                    "input3_li3": "--type checkbox --id showLocked --checked true --i input3li3s1 --p li3ul1s1",
+                    "label3_li3": "--c forCheckBox --for showLocked --i label3li3s1 --p li3ul1s1",
+                    "li4": "--i li4ul1s1 --p ul1s1",
+                    "strong_li4": "Gyors elérés megjelenítése --p li4ul1s1",
+                    "input4_li4": "--type checkbox --id showFast --checked true --i input4li4s1 --p li4ul1s1",
+                    "label4_li4": "--c forCheckBox --for showFast --i label4li4s1 --p li4ul1s1"
+                }
+            }
+        }]
+    }]
+}

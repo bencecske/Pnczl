@@ -1,0 +1,82 @@
+.alert {
+  position: absolute;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: calc(100% - 130px);
+  border-radius: 10px;
+  padding: 10px;
+  bottom: 10px;
+  margin-left: 115px;
+  animation: popIn 1s ease;
+  transform: translateY(0px);
+  cursor: pointer;
+  border: 2px solid var(--hover-focus);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+}
+
+@keyframes delete {
+  to {
+    opacity: 0;
+    margin-left: 200px;
+    margin-bottom: -30px;
+  }
+}
+
+.alert div {
+  display: flex;
+  flex-direction: column;
+}
+
+.alert button {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+#overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #00000090;
+  z-index: 100;
+  display: none;
+}
+
+#messageBox {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 50%;
+  background-color: var(--secondary-bg);
+  border-radius: 10px;
+  padding: 15px;
+  z-index: 101;
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#messageBox button {
+  padding: 6px 12px;
+}
+
+#messageBoxTitleBar {
+  display: flex;
+  justify-content: center;
+}
+
+#messageBoxButtonContainer {
+  display: flex;
+  justify-content: space-between;
+}

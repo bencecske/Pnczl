@@ -1,0 +1,63 @@
+.title-bar {
+  height: 32px;
+  background-color: var(--secondary-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+  -webkit-app-region: drag;
+}
+
+.title {
+  display: flex;
+  width: 100px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.title-bar .window-controls {
+  display: flex;
+  gap: 0.5rem;
+  -webkit-app-region: no-drag;
+}
+
+.title-bar .window-controls button {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1rem;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.title-bar .window-controls button:hover {
+  background-color: var(--hover-focus);
+}
+
+#min-btn, #max-btn, #close-btn {
+  border-radius: 100%;
+  width: 20px;
+  height: 20px;
+  transition: .5s all;
+}
+
+#min-btn:hover, #max-btn:hover, #close-btn:hover {
+  transform: scale(1.2);
+}
+
+#min-btn {
+  background-color: yellow;
+}
+
+#max-btn {
+  background-color: green;
+}
+
+#close-btn {
+  background-color: red;
+}

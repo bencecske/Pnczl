@@ -1,0 +1,59 @@
+.contact {
+  margin-top: 10px;
+  height: calc(100% - 30px);
+}
+
+.contact textarea {
+  height: 100%;
+}
+
+.messages {
+  height: 100%;
+  max-height: 100%;
+  overflow-y: scroll;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.message {
+  background-color: var(--card-bg);
+  padding: 6px 12px;
+  border-radius: 10px;
+  width: fit-content;
+  max-width: 350px;
+  text-align: justify;
+}
+
+.msg-client {
+  align-self: flex-start;
+}
+
+.msg-server {
+  align-self: flex-end;
+}
+
+.msg-start {
+  background-color: var(--correct);
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+}
+
+.msg-end {
+  background-color: var(--warning);
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+}
+
+.messageContainer {
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+.messageContainer input {
+  width: 100%;
+  text-align: left;
+}

@@ -1,0 +1,28 @@
+.programList {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+}
+
+.programList thead th {
+  color: white;
+  text-align: left;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+.programList tbody td {
+  padding: 12px;
+  border-bottom: 1px solid var(--hover-focus);
+  font-size: 0.95rem;
+}
+
+.programList tbody button {
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}

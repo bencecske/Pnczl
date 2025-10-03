@@ -1,0 +1,9 @@
+.sellInputContainer {
+    display: flex;
+    flex-direction: row !important;
+    margin: 5px 0;
+}
+
+.currency {
+    width: 75px !important;
+}

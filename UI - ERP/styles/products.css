@@ -1,0 +1,19 @@
+.productList {
+    list-style: none;
+}
+
+.productList li {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--hover-focus);
+}
+
+.productList li strong,
+.productList li span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    padding: 5px;
+}
