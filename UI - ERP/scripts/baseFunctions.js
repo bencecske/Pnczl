@@ -50,8 +50,8 @@ async function customAlert(title, message, code) {
     shownAlerts.forEach((alert, index) => {
       let offset = index * 25;
       let offset2 = index * 3;
-      alert.style.transform = `translate(${offset2}px, -${offset}px)`;
-      alert.style.zIndex = 1000 - index;
+      alert.style.transform = `translate(-${offset2}px, -${offset}px)`;
+      alert.style.zIndex = 1000 + index;
     });
   }
 
@@ -65,8 +65,8 @@ async function customAlert(title, message, code) {
     shownAlerts.forEach((alert, index) => {
       let offset = index * 25;
       let offset2 = index * 3;
-      alert.style.transform = `translate(${offset2}px, -${offset}px)`;
-      alert.style.zIndex = 1000 - index;
+      alert.style.transform = `translate(-${offset2}px, -${offset}px)`;
+      alert.style.zIndex = 1000 + index;
     });
   }
 
@@ -81,6 +81,8 @@ async function customAlert(title, message, code) {
   alertBox.classList.add(code);
   alertTitle.innerHTML = title;
   alertContent.innerHTML = message;
+
+  optimizeAlert()
 }
 
 async function loadElement(el, parent) {
@@ -111,4 +113,26 @@ function getSelected(select) {
 
 function saveFile(name, content) {
   window.electronAPI.saveFile(name + ".json", content);
+}
+
+function optimizeAlert() {
+  document.querySelectorAll(".alert").forEach(alert => {
+    alert.addEventListener("click", () => {
+      closeAlert(alert);
+    })
+    setTimeout(() => closeAlert(alert), 5000);
+  })
+}
+
+function closeAlert(alert) {
+  alert.remove()
+
+  shownAlerts = document.querySelectorAll(".alert");
+
+  shownAlerts.forEach((alert, index) => {
+    let offset = index * 25;
+    let offset2 = index * 3;
+    alert.style.transform = `translate(-${offset2}px, -${offset}px)`;
+    alert.style.zIndex = 1000 + index;
+  });
 }

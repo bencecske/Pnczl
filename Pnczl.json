@@ -1,8 +1,46 @@
-[
-  {
-    "name": "geci",
-    "price": 28725,
-    "count": 2022000903,
-    "fullPrice": 58082019675600
-  }
-]
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Vapen Duo - Blueberry / Double Apple",
+      "price": "3500",
+      "count": "10",
+      "tags": [
+        "7000",
+        "8000",
+        "9000",
+        "10000"
+      ],
+      "fullPrice": 35000
+    },
+    {
+      "id": 2,
+      "name": "Vapen Duo - Strawberry Kiwi / Cola",
+      "price": "3500",
+      "count": "10",
+      "tags": [
+        "7000",
+        "8000",
+        "9000",
+        "10000"
+      ],
+      "fullPrice": 35000
+    }
+  ],
+  "sells": [
+    {
+      "id": 1,
+      "products": [1],
+      "price": 7000,
+      "date": "2025.10.03"
+    }
+  ],
+  "buys": [
+    {
+      "id": 1,
+      "product": 1,
+      "count": 10,
+      "fullPrice": 35000
+    }
+  ]
+}

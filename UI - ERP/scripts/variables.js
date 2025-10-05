@@ -57,6 +57,7 @@ const dayProfit = document.getElementById("dayProfit");
 
 //Eladás
 const sellProductNameSelect = document.getElementById("sellProductNameSelect");
+const sellProductCount = document.getElementById("sellProductCount");
 const sellProductPriceSelect = document.getElementById("sellProductPriceSelect");
 const sellProductPrice = document.getElementById("sellProductPrice");
 const sellProductCurr = document.getElementById("sellProductCurr");
