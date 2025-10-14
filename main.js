@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 const { execFile } = require('child_process');
 const fs = require("fs");
+const { triggerAsyncId } = require('async_hooks');
 
 let win;
 
@@ -38,14 +39,11 @@ app.whenReady().then(() => {
     }
   });
 
-
-
   ipcMain.on("save-file", (event, { fileName, content }) => {
     try {
-      let newData = JSON.parse(content); // új adat objektumként
+      let newData = JSON.parse(content);
       let allData = [];
 
-      // Meglévő fájl beolvasása
       if (fs.existsSync(fileName)) {
         const latest = fs.readFileSync(fileName, "utf8");
         if (latest.trim() !== "") {
@@ -53,43 +51,164 @@ app.whenReady().then(() => {
         }
       }
 
-      // Ellenőrizzük, van-e már elem ugyanazzal a "name"-mel
-      const index = allData.findIndex(item => item.name === newData.name);
+      let productExist = false
+      let productIndex
 
-      if (index !== -1) {
-        // Meglévő elem
-        const existing = allData[index];
-
-        // Számítások
-        existing.count = (Number(existing.count) || 0) + (Number(newData.count) || 0);
-        existing.fullPrice = (existing.fullPrice || 0) + (newData.fullPrice || 0);
-
-        // Átlagolás a price mezőnél (ha van mindkettő)
-        if (existing.price != null && newData.price != null) {
-          existing.price = Number(existing.fullPrice) / Number(existing.count);
-        } else {
-          existing.price = existing.price || newData.price;
+      for (let i = 0; i < allData.products.length; i++) {
+        if (allData.products[i].name == newData.name) {
+          productIndex = allData.products.indexOf(allData.products[i])
+          productExist = true
+          break
         }
-
-        // Egyéb mezők frissítése (name már adott)
-        for (let key in newData) {
-          if (!["count", "fullPrice", "price", "name"].includes(key)) {
-            existing[key] = newData[key];
-          }
-        }
-
-        allData[index] = existing;
-      } else {
-        // Ha nincs még ilyen nevű elem, hozzáadjuk
-        allData.push(newData);
       }
 
-      // Mentés vissza a fájlba
+      let newBuyID
+      let newProduct
+
+      if (productExist) {
+        let product = allData.products[productIndex]
+
+        for (let i = 0; i < newData.tags; i++) {
+          product.tags.push(newData.tags[i])
+        }
+
+        const count = Number(product.count) || 0;
+        const newCount = Number(newData.count) || 0;
+        const fullPrice = Number(product.fullPrice) || 0;
+        const newFullPrice = Number(newData.fullPrice) || 0;
+
+        newProduct = {
+          id: product.id,
+          name: product.name,
+          count: count + newCount,
+          fullPrice: fullPrice + newFullPrice,
+          tags: product.tags,
+          active: true
+        };
+
+        allData.products[productIndex] = newProduct
+
+        newBuyID = newProduct.id
+      } else {
+          newProduct = {
+            "id": Number(allData.products.length + 1),
+            "name": newData.name,
+            "count": newData.count,
+            "fullPrice": newData.fullPrice,
+            "tags": [newData.tags],
+            "active": true,
+          }
+
+          allData.products.push(newProduct)
+
+          newBuyID = newProduct.id
+      }
+
+      let newBuyIndex = Number(allData.buys.length + 1)
+      let newBuy = {
+        "id": newBuyIndex,
+        "product": newBuyID,
+        "fullPrice": newData.fullPrice,
+        "count": newData.count,
+        "pcPrice": newData.pcPrice,
+        "date": new Date().toLocaleDateString("HU-hu")
+      }
+
+      allData.buys.push(newBuy)
+
       fs.writeFileSync(fileName, JSON.stringify(allData, null, 2), "utf8");
       console.log("Fájl frissítve:", fileName);
 
     } catch (err) {
       console.error("Hiba a fájl mentése közben:", err);
+    }
+  });
+
+  ipcMain.on("save-sell", (event, { fileName, content }) => { 
+    try {
+      let newData = JSON.parse(content);
+      let allData = [];
+
+      if (fs.existsSync(fileName)) {
+        const latest = fs.readFileSync(fileName, "utf8");
+        if (latest.trim() !== "") {
+          allData = JSON.parse(latest);
+        }
+      }
+
+      let productExist = false
+      let productIndex
+
+      for (let i = 0; i < allData.products.length; i++) {
+        if (allData.products[i].name == newData.name) {
+          productIndex = allData.products.indexOf(allData.products[i])
+          productExist = true
+          break
+        }
+      }
+
+      let newSellID
+      let newProduct
+
+      if (productExist) {
+        let product = allData.products[productIndex]
+
+        for (let i = 0; i < newData.tags; i++) {
+          product.tags.push(newData.tags[i])
+        }
+
+        const count = Number(product.count) || 0;
+        const newCount = Number(newData.count) || 0;
+        const fullPrice = Number(product.fullPrice) || 0;
+        const newFullPrice = Number(newData.fullPrice) || 0;
+
+        newProduct = {
+          id: product.id,
+          name: product.name,
+          count: count - newCount,
+          fullPrice: fullPrice - newFullPrice,
+          tags: product.tags,
+          active: true
+        };
+
+        allData.products[productIndex] = newProduct
+
+        newSellID = newProduct.id
+      }
+
+      let newSellIndex = Number(allData.sells.length + 1)
+      let newSell = {
+        "id": newSellIndex,
+        "product": newSellID,
+        "fullPrice": newData.fullPrice,
+        "count": newData.count,
+        "pcPrice": newData.pcPrice,
+        "date": new Date().toLocaleDateString("HU-hu")
+      }
+
+      allData.sells.push(newSell)
+
+      fs.writeFileSync(fileName, JSON.stringify(allData, null, 2), "utf8");
+      console.log("Fájl frissítve:", fileName);
+
+    } catch (err) {
+      console.error("Hiba a fájl mentése közben:", err);
+    }
+  })
+
+  ipcMain.handle("loadJSON", async (event, fileName) => {
+    try {
+      let allData = [];
+      if (fs.existsSync(fileName)) {
+        const latest = fs.readFileSync(fileName, "utf8");
+        if (latest.trim() !== "") {
+          allData = JSON.parse(latest);
+        }
+      }
+      return allData;
+    } catch (err) {
+      console.error(err);
+      return [];
     }
   });
 

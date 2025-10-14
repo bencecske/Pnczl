@@ -56,7 +56,48 @@ function addEventListeners() {
   buyNewProductAddTag.addEventListener("click", () => {
     addNewProductTag();
   })
+
+  buyNewProductPrice.addEventListener("input", (e) => {
+    calcOtherPrice("new", "pc", e)
+  })
+
+  buyNewProductFullPrice.addEventListener("input", (e) => {
+    calcOtherPrice("new", "full", e)
+  })
+
+  buyNewProductCount.addEventListener("input", (e) => {
+    calcOtherPrice("new", "count", e)
+  })
+
+  buyExistProductPrice.addEventListener("input", (e) => {
+    calcOtherPrice("exist", "pc", e)
+  })
+
+  buyExistProductFullPrice.addEventListener("input", (e) => {
+    calcOtherPrice("exist", "full", e)
+  })
+
+  buyExistProductCount.addEventListener("input", (e) => {
+    calcOtherPrice("exist", "count", e)
+  }) 
+
+  sellProductBtn.addEventListener("click", () => {  
+    sellProduct()
+  })
+
+  sellProductPrice.addEventListener("input", (e) => {
+    calcOtherPrice("sell", "pc", e)
+  })
+
+  sellProductFullPrice.addEventListener("input", (e) => {
+    calcOtherPrice("sell", "full", e)
+  })
+
+  sellProductCount.addEventListener("input", (e) => {
+    calcOtherPrice("sell", "count", e)
+  })
 }
 
 loadTheme()
+loadProduct()
 addEventListeners()

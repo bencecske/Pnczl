@@ -1,6 +1,14 @@
 function sellProduct() {
     let name = getSelected(sellProductNameSelect)
-    let pcPrice = getSelected(sellProductPriceSelect) || sellProductPrice.value
+    let pcPrice
+    try {
+        pcPrice = getSelected(sellProductPriceSelect)
+        if (isNaN(pcPrice)) {
+            pcPrice = sellProductPrice.value
+        }
+    } catch (error) {
+        pcPrice = sellProductPrice.value
+    }
     let fullPrice = sellProductFullPrice.value
     let count = sellProductCount.value
     let comment = sellProductComment.value
@@ -17,4 +25,6 @@ function sellProduct() {
     }
 
     customAlert("Siker!", "Sikeres rögzítés!", "correct")
+
+    saveSell("Pnczl", JSON.stringify(sell))
 }

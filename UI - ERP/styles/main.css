@@ -34,7 +34,7 @@
   display: none !important;
 }
 
-.main button, #messageBox button {
+button {
   background-color: var(--hover-focus);
   border: none;
   border-radius: 10px;
@@ -46,7 +46,7 @@
   text-align: center;
 }
 
-.main button:hover,  #messageBox button:hover, .selectedProduct {
+button:hover, .selectedProduct {
   background-color: var(--accent);
 }
 
@@ -80,6 +80,11 @@
 .sectionTitle input {
   width: 100%;
   height: 25px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
 /* MAINPAGE */
@@ -112,4 +117,9 @@
   margin-top: 10px;
   position: sticky;
   bottom: 0;
+}
+
+#statProfits li {
+  padding: 3px;
+  border-radius: 5px;
 }

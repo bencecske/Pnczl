@@ -1,6 +1,7 @@
 function buyNewProduct() {
     let name = buyNewProductName.value;
-    let price = buyNewProductFullPrice.value;
+    let fullPrice = buyNewProductFullPrice.value;
+    let pcPrice = buyNewProductPrice.value;
     let count = buyNewProductCount.value;
     let tags = document.querySelectorAll(".buyTag")
     let tagValues = []
@@ -10,21 +11,22 @@ function buyNewProduct() {
 
     if (tagValues == "") tagValues = null
 
-    if (!name || !price || !count) return customAlert("Hiba!", "Kérlek minden mezőt tölts ki!", "error")
-    if (isNaN(price) || isNaN(count)) return customAlert("Hiba!", "Kérlek számok helyén számokat adj meg!", "error");
+    if (!name || !fullPrice || !count || !pcPrice) return customAlert("Hiba!", "Kérlek minden mezőt tölts ki!", "error")
+    if (isNaN(fullPrice) || isNaN(count) || isNaN(pcPrice)) return customAlert("Hiba!", "Kérlek számok helyén számokat adj meg!", "error");
 
-    addProductToList(name, price, count, tagValues);
+    addProductToList(name, fullPrice, pcPrice, count, tagValues);
 }
 
 function buyExistProduct() {
     let name = getSelected(buyExistProductNameSelect);
-    let price = buyExistProductFullPrice.value;
+    let fullPrice = buyExistProductFullPrice.value;
+    let pcPrice = buyExistProductPrice.value;
     let count = buyExistProductCount.value;
 
-    if (!name || !price || !count) return customAlert("Hiba!", "Kérlek minden mezőt tölts ki!", "error")
-    if (isNaN(price) || isNaN(count)) return customAlert("Hiba!", "Kérlek számok helyén számokat adj meg!", "error");
+    if (!name || !fullPrice || !count || !pcPrice) return customAlert("Hiba!", "Kérlek minden mezőt tölts ki!", "error")
+    if (isNaN(fullPrice) || isNaN(count) || isNaN(pcPrice)) return customAlert("Hiba!", "Kérlek számok helyén számokat adj meg!", "error");
 
-    addProductToList(name, price, count, null)
+    addProductToList(name, fullPrice, pcPrice, count, null);
 }
 
 function addNewProductTag() {
@@ -36,16 +38,17 @@ function addNewProductTag() {
     newTag.innerText = tagContent
 }
 
-function addProductToList(name, price, count, tags) {
-    let product = {
+function addProductToList(name, price, pcPrice, count, tags) {
+    let buy = {
         name,
         price,
         count,
         ...(tags ? { tags } : {}),
-        fullPrice: price * count
+        fullPrice: price,
+        pcPrice: pcPrice
     };
 
-    saveFile("Pnczl", JSON.stringify(product))
+    saveFile("Pnczl", JSON.stringify(buy))
     
     customAlert("Siker!", "Vásárlás sikeresen rögzítve!", "correct");
 }

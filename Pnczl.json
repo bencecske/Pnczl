@@ -3,36 +3,62 @@
     {
       "id": 1,
       "name": "Vapen Duo - Blueberry / Double Apple",
-      "price": "3500",
-      "count": "10",
+      "count": 0,
+      "fullPrice": 0,
       "tags": [
         "7000",
         "8000",
         "9000",
         "10000"
       ],
-      "fullPrice": 35000
+      "active": true
     },
     {
       "id": 2,
       "name": "Vapen Duo - Strawberry Kiwi / Cola",
-      "price": "3500",
-      "count": "10",
+      "count": 1,
+      "fullPrice": 0,
       "tags": [
         "7000",
         "8000",
         "9000",
         "10000"
       ],
-      "fullPrice": 35000
+      "active": true
     }
   ],
   "sells": [
     {
       "id": 1,
-      "products": [1],
-      "price": 7000,
-      "date": "2025.10.03"
+      "product": 1,
+      "fullPrice": "63000",
+      "count": "9",
+      "pcPrice": "7000",
+      "date": "2025. 10. 13."
+    },
+    {
+      "id": 2,
+      "product": 2,
+      "fullPrice": "56000",
+      "count": "8",
+      "pcPrice": "7000",
+      "date": "2025. 10. 13."
+    },
+    {
+      "id": 3,
+      "product": 1,
+      "fullPrice": "0",
+      "count": "1",
+      "pcPrice": "0",
+      "date": "2025. 10. 13."
+    },
+    {
+      "id": 4,
+      "product": 2,
+      "fullPrice": "0",
+      "count": "1",
+      "pcPrice": "0",
+      "date": "2025. 10. 13."
     }
   ],
   "buys": [
@@ -40,7 +66,17 @@
       "id": 1,
       "product": 1,
       "count": 10,
-      "fullPrice": 35000
+      "fullPrice": 35000,
+      "pcPrice": 3500,
+      "date": "2025.10.03"
+    },
+    {
+      "id": 2,
+      "product": 2,
+      "count": 10,
+      "fullPrice": 35000,
+      "pcPrice": 3500,
+      "date": "2025.10.03"
     }
   ]
 }

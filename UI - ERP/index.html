@@ -48,9 +48,9 @@
         </div>
         <ul class="statList" id="statSells">
           <li><span>Összes eladás</span> <span><strong id="allSellsCount">0 db</strong><strong id="allSellsWorth">0 HUF</strong></span></li>
-          <li><span>Napi eladás</span> <span><strong id="daySellsCount">0 db</strong><strong id="daySellsWorth">0 HUF</strong></span></li>
-          <li><span>Heti eladás</span> <span><strong id="weekSellsCount">0 db</strong><strong id="weekSellsWorth">0 HUF</strong></span></li>
-          <li><span>Havi eladás</span> <span><strong id="monthSellsCount">0 db</strong><strong id="monthSellsWorth">0 HUF</strong></span></li>
+          <li style="display: none;"><span>Napi eladás</span> <span><strong id="daySellsCount">0 db</strong><strong id="daySellsWorth">0 HUF</strong></span></li>
+          <li style="display: none;"><span>Heti eladás</span> <span><strong id="weekSellsCount">0 db</strong><strong id="weekSellsWorth">0 HUF</strong></span></li>
+          <li style="display: none;"><span>Havi eladás</span> <span><strong id="monthSellsCount">0 db</strong><strong id="monthSellsWorth">0 HUF</strong></span></li>
         </ul>
         <button id="toSellProduct">Eladás</button>
       </section>
@@ -60,9 +60,9 @@
         </div>
         <ul class="statList" id="statBuys">
           <li><span>Összes vásárlás</span> <span><strong id="allBuysCount">0 db</strong><strong id="allBuysWorth">0 HUF</strong></span></li>
-          <li><span>Napi vásárlás</span> <span><strong id="dayBuysCount">0 db</strong><strong id="dayBuysWorth">0 HUF</strong></span></li>
-          <li><span>Heti vásárlás</span> <span><strong id="weekBuysCount">0 db</strong><strong id="weekBuysWorth">0 HUF</strong></span></li>
-          <li><span>Havi vásárlás</span> <span><strong id="monthBuysCount">0 db</strong><strong id="monthBuysWorth">0 HUF</strong></span></li>
+          <li style="display: none;"><span>Napi vásárlás</span> <span><strong id="dayBuysCount">0 db</strong><strong id="dayBuysWorth">0 HUF</strong></span></li>
+          <li style="display: none;"><span>Heti vásárlás</span> <span><strong id="weekBuysCount">0 db</strong><strong id="weekBuysWorth">0 HUF</strong></span></li>
+          <li style="display: none;"><span>Havi vásárlás</span> <span><strong id="monthBuysCount">0 db</strong><strong id="monthBuysWorth">0 HUF</strong></span></li>
         </ul>
         <button id="toBuyProduct">Vásárlás</button>
       </section>
@@ -71,14 +71,14 @@
           <strong>Áttekintés</strong>
         </div>
         <ul class="statList" id="statProfits">
-          <li><span>Összes profit</span> <strong id="allProfit">0 HUF</strong></li>
-          <li><span>Havi profit</span> <strong id="monthProfit">0 HUF</strong></li>
-          <li><span>Heti profit</span> <strong id="weekProfit">0 HUF</strong></li>
-          <li><span>Napi profit</span> <strong id="dayProfit">0 HUF</strong></li>
+          <li id="allProfitContainer"><span>Összes profit</span> <strong id="allProfit">0 HUF</strong></li>
+          <li id="monthPorfitContainer" style="display: none;"><span>Havi profit</span> <strong id="monthProfit">0 HUF</strong></li>
+          <li id="weekPorfitContainer" style="display: none;"><span>Heti profit</span> <strong id="weekProfit">0 HUF</strong></li>
+          <li id="dayPorfitContainer" style="display: none;"><span>Napi profit</span> <strong id="dayProfit">0 HUF</strong></li>
         </ul>
       </section>
     </div>
-    <div class="main" id="page-1">
+    <div class="main shownPage" id="page-1">
       <section>
         <div class="sectionTitle">
           <strong>Termék Eladása</strong>
@@ -87,36 +87,36 @@
         </div>
         <input type="text" placeholder="Darabszám" id="sellProductCount">
         <div class="select" id="sellProductPriceSelect">
-          <div class="option shownOption" tag="customPrice">Darabár</div>
+          <div class="option shownOption" tag="customPrice">Darabár - Egyedi</div>
         </div>
         <div class="sellInputContainer">
           <input type="text" placeholder="Darabár" id="sellProductPrice">
-          <input type="text" placeholder="HUF" class="currency" id="sellProductCurr">
+          <input type="text" placeholder="HUF" class="currency" id="sellProductCurr" disabled>
         </div>
         <div class="sellInputContainer">
           <input type="text" placeholder="Teljes eladási ár" id="sellProductFullPrice">
-          <input type="text" placeholder="HUF" class="currency" id="sellProductFullCurr">
+          <input type="text" placeholder="HUF" class="currency" id="sellProductFullCurr" disabled>
         </div>
         <input type="text" placeholder="Megjegyzés" id="sellProductComment">
         <button id="sellProductBtn">Eladás rögzítése</button>
       </section>
     </div>
-    <div class="main shownPage" id="page-2">
+    <div class="main " id="page-2">
       <section>
         <div class="sectionTitle">
           <strong>Meglévő Termék Vásárlása</strong>
         </div>
         <div class="select" id="buyExistProductNameSelect">
         </div>
+        <input type="text" placeholder="Darabszám" id="buyExistProductCount">
         <div class="buyInputContainer">
           <input type="text" placeholder="Darabár" id="buyExistProductPrice">
-          <input type="text" placeholder="HUF" class="currency" id="buyExistProductCurr">
+          <input type="text" placeholder="HUF" class="currency" id="buyExistProductCurr" disabled>
         </div>
         <div class="buyInputContainer">
           <input type="text" placeholder="Teljes vásárlási ár" id="buyExistProductFullPrice">
-          <input type="text" placeholder="HUF" class="currency" id="buyExistProductFullCurr">
+          <input type="text" placeholder="HUF" class="currency" id="buyExistProductFullCurr" disabled>
         </div>
-        <input type="text" placeholder="Darabszám" id="buyExistProductCount">
         <button id="buyExistProductBtn">Vásárlás rögzítése</button>
       </section>
       <section>
@@ -124,19 +124,19 @@
           <strong>Új Termék Vásárlása</strong>
         </div>
         <input type="text" placeholder="Termék neve" id="buyNewProductName">
+        <input style="margin-top: 5px;" type="text" placeholder="Darabszám" id="buyNewProductCount">
         <div class="buyInputContainer">
           <input type="text" placeholder="Darabár" id="buyNewProductPrice">
-          <input type="text" placeholder="HUF" class="currency" id="buyNewProductCurr">
+          <input type="text" placeholder="HUF" class="currency" id="buyNewProductCurr" disabled>
         </div>
         <div class="buyInputContainer">
           <input type="text" placeholder="Teljes vásárlási ár" id="buyNewProductFullPrice">
-          <input type="text" placeholder="HUF" class="currency" id="buyNewProductFullCurr">
+          <input type="text" placeholder="HUF" class="currency" id="buyNewProductFullCurr" disabled>
         </div>
-        <input type="text" placeholder="Darabszám" id="buyNewProductCount">
         <div>
           <div class="buyInputContainer">
             <input type="text" placeholder="Eladási ár / db" id="buyNewProductTagPrice">
-            <input type="text" placeholder="HUF" class="currency" id="buyNewProductTagCurr">
+            <input type="text" placeholder="HUF" class="currency" id="buyNewProductTagCurr" disabled>
             <button id="buyNewProductAddTag">+</button>
           </div>
           <div  class="buyContainer" id="buyNewProductSellPrices">
@@ -149,20 +149,18 @@
       <section>
         <div class="sectionTitle">
           <strong>Termékkezelő</strong>
-          <input type="text" placeholder="Kersés" id="productSearch">
+          <input type="text" placeholder="Kersés..." id="productSearch">
         </div>
         <ul class="productList" id="productList">
           <li>
             <strong>Termék neve</strong>
             <strong>Darabszám</strong>
-            <strong>Vételár</strong>
-            <strong>Átlag eladási ár</strong>
             <strong>Műveletek</strong>
           </li>
         </ul>
       </section>
     </div>
-    <div class="main" id="settings-page">
+    <div class="main " id="settings-page">
       <section>
         <strong>Nyelv</strong>
         <div class="select" id="langSelect">
@@ -200,10 +198,63 @@
       </section>
     </div>
   </div>
+  <div id="messageBox">
+    <div id="messageBoxTitleBar">
+        <strong id="messageBoxTitle">Cím</strong>
+    </div>
+    <div id="messageBoxContainer">
+      <p id="messageBoxContent">Szöveg...</p>
+    </div>
+    <div id="messageBoxButtonContainer">
+      <button id="messageBoxNoBtn">Mégse</button>
+      <button id="messageBoxAgainBtn">Újra</button>
+      <button id="messageBoxYesBtn">Igen</button>
+    </div>
+  </div>
+  <div class="productEditor hidden">
+    <strong id="minProductName">Termék neve</strong>
+    <div class="dataContainer">
+      <strong>Megjegyzés</strong>
+      <input type="text" id="minProductComment">
+    </div>
+    <div class="dataContainer">
+      <button id="minProductBack">Vissza</button>
+      <button id="minProductBtn">Termék törlése</button>
+    </div>
+  </div>
+        
+  <div class="productEditor hidden">
+    <div class="dataContainer">
+      <strong class="productEditorTitle">Termék neve</strong>
+      <input type="text">
+    </div>
+    <div class="dataContainer">
+      <strong class="productEditorTitle">Darabszám</strong>
+      <input type="text">
+    </div>
+    <div class="dataContainer">
+      <strong class="productEditorTitle">Eladási árak</strong>
+      <div class="editSellPrice">
+        <input type="text">
+        <button class="plusBtn">+</button>
+      </div>
+    </div>
+    <div class="dataContainer">
+      <input type="radio" name="status" id="activeRadio">
+      <label for="activeRadio" class="forRadio"></label>
+      <input type="radio" name="status" id="inactiveRadio">
+      <label for="inactiveRadio" class="forRadio"></label>
+    </div>
+    <div class="dataContainer">
+      <button>Vissza</button>
+      <button>Mentés és vissza</button>
+    </div>
+  </div>
   <script src="scripts/variables.js"></script>
   <script src="scripts/baseFunctions.js"></script>
   <script src="scripts/buyProduct.js"></script>
   <script src="scripts/sellProduct.js"></script>
+  <script src="scripts/productList.js"></script>
   <script src="scripts/statistics.js"></script>
   <script src="scripts/onStart.js"></script>
 </body>
