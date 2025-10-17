@@ -32,6 +32,10 @@
   margin-bottom: 10px;
 }
 
+.nav-btn svg {
+  color: var(--text-color) !important
+}
+
 #toSettings {
   justify-content: center;
 }
@@ -60,7 +64,7 @@
   height: 30px;
   opacity: 0;
   transform: scale(0.8) rotate(-30deg);
-  transition: .5s all;
+  transition: 0ms color, 0.5s transform, 0.5s opacity !important;
 }
 
 #theme:not(:checked) + label #moon {

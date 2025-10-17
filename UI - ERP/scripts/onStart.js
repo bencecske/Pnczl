@@ -12,23 +12,27 @@ function addEventListeners() {
   })
 
   toMain.addEventListener("click", () => {
-    clearClass(toMain, MainPage, toMain.innerText)
+    clearClass(toMain, MainPage, getBtnText(toMain))
   })
 
   toPage1.addEventListener("click", () => {
-    clearClass(toPage1, Page1, toPage1.innerText)
+    clearClass(toPage1, Page1, getBtnText(toPage1))
   })
 
   toPage2.addEventListener("click", () => {
-    clearClass(toPage2, Page2, toPage2.innerText)
+    clearClass(toPage2, Page2, getBtnText(toPage2))
   })
 
   toPage3.addEventListener("click", () => {
-    clearClass(toPage3, Page3, toPage3.innerText)
+    clearClass(toPage3, Page3, getBtnText(toPage3))
+  })
+
+  toPage4.addEventListener("click", () => {
+    clearClass(toPage4, Page4, getBtnText(toPage4))
   })
 
   toSettings.addEventListener("click", () => {
-    clearClass(toSettings, SettingsPage, toSettings.innerText)
+    clearClass(toSettings, SettingsPage, getBtnText(toSettings))
   })
 
   document.querySelectorAll(".option").forEach(element => {

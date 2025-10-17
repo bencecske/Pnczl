@@ -12,3 +12,17 @@
   justify-content: space-between;
   align-items: center;
 }
+
+.app:has(#sidebarCollapse:checked) .sidebar .nav-btn span {
+  display: none !important;
+}
+
+.app:has(#sidebarCollapse:checked) .sidebar .nav-btn {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+}
+
+.app:has(#sidebarCollapse:checked) .sidebar .nav-btn svg {
+  display: inline-block !important;
+}

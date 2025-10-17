@@ -16,8 +16,8 @@
     {
       "id": 2,
       "name": "Vapen Duo - Strawberry Kiwi / Cola",
-      "count": 1,
-      "fullPrice": 0,
+      "count": 0,
+      "fullPrice": -7000,
       "tags": [
         "7000",
         "8000",
@@ -59,6 +59,15 @@
       "count": "1",
       "pcPrice": "0",
       "date": "2025. 10. 13."
+    },
+    {
+      "id": 5,
+      "product": 2,
+      "fullPrice": "7000",
+      "count": "1",
+      "pcPrice": "7000",
+      "comment": "Marci",
+      "date": "2025. 10. 16."
     }
   ],
   "buys": [

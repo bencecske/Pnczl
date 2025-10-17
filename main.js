@@ -183,6 +183,7 @@ app.whenReady().then(() => {
         "fullPrice": newData.fullPrice,
         "count": newData.count,
         "pcPrice": newData.pcPrice,
+        "comment": newData.comment,
         "date": new Date().toLocaleDateString("HU-hu")
       }
 

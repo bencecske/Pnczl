@@ -12,6 +12,7 @@
   animation: slideIn 0.5s forwards;
   gap: 10px;
   grid-template-columns: 2fr;
+  transition: 0.5s all ease;
 }
 
 @media (min-width: 720px) {

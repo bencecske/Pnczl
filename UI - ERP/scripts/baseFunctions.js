@@ -12,6 +12,10 @@ function clearClass(btn, page, newTitle) {
   title.innerHTML = newTitle
 }
 
+function getBtnText(btn) {
+  return btn.querySelector("span").innerText;
+}
+
 function loadTheme() {
   if (window.localStorage.getItem("theme")) {
     const theme = window.localStorage.getItem("theme")
@@ -54,6 +58,11 @@ function changeSelect(select, option) {
     }
   })
   option.classList.add("shownOption")
+
+  if (option.parentElement.id == "sellProductPriceSelect") {
+    sellProductPrice.value = Number(getSelected(sellProductPriceSelect)) || 0
+    calcOtherPrice("sell", "pc", null)
+  }
 }
 
 function getSelected(select) {
@@ -141,9 +150,11 @@ function saveSell(name, content) {
 
 function calcOtherPrice(type, input, e) {
 
-  if (isNaN(e.target.value)) {
-    e.target.value = e.target.value.slice(0, -1);
-    customAlert("Figyelem!", "Ide csak számokat adhatsz meg!", "warning")
+  if (e) {
+    if (isNaN(e.target.value)) {
+      e.target.value = e.target.value.slice(0, -1);
+      customAlert("Figyelem!", "Ide csak számokat adhatsz meg!", "warning")
+    }
   }
 
   let count
@@ -159,7 +170,7 @@ function calcOtherPrice(type, input, e) {
       break;
 
     case "sell":
-      if (!sellProductPrice.value && !sellProductFullPrice.value) return
+      if (!sellProductPrice.value && !sellProductFullPrice.value && e) return
       if (!sellProductCount.value) sellProductCount.value = 1
       count = sellProductCount
       full = sellProductFullPrice

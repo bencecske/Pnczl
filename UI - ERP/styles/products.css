@@ -18,6 +18,10 @@
     padding: 5px;
 }
 
+.productList li svg {
+    transition: 0ms color !important;
+}
+
 .productEditor {
     position: fixed;
     top: 50%;
